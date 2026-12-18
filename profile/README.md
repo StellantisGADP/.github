@@ -100,3 +100,34 @@ The following protections apply to **`main`** in every org repository regardless
 * If a critical production incident requires bypassing a standard review gate, only **designated Org/Repo Admins** may execute a Ruleset bypass.
 * Every bypass must be logged with: **(1) incident ticket ID**, **(2) brief justification**, and **(3) a follow-up review PR/retro** within 1 business day.
 * Any repository deviating from the three paradigms above requires written approval from Engineering/Platform Leadership.
+
+
+## SOP: Mandatory Use of Self-Hosted Runners
+
+All GitHub Actions workflows in this organization must execute on **organization-managed self-hosted runners** rather than GitHub-hosted runners (`ubuntu-latest`, `windows-latest`, `macos-latest`), unless an explicit exception is granted. This keeps CI/CD workloads within our network boundary, preserves access to internal artifacts and private endpoints, and avoids unplanned hosted-minute costs.
+
+### Standard Runner Assignment
+* **Replace hosted labels:** Do not use `ubuntu-latest`, `windows-latest`, or `macos-latest` in `runs-on:`.
+* **Use approved org labels / runner groups:** Reference the organization’s standard self-hosted labels (e.g., `runs-on: [self-hosted, linux, x64]` or your team’s assigned runner group label).
+* **Use ephemeral runners where supported:** Prefer ephemeral (single-job) runner pools so each workflow starts with a clean filesystem and credentials are not left on disk between jobs.
+
+### Security & Hygiene Requirements
+Because self-hosted runners run inside our infrastructure and may have access to internal networks:
+* **Never run untrusted code on self-hosted runners:** Public repositories and workflows triggered by external forks (e.g., `pull_request_target` checking out untrusted head SHAs) must **not** execute on internal self-hosted runners.
+* **No persistent secrets on disk:** Inject credentials at runtime using GitHub Secrets, OIDC, or our secret manager. Clean up temporary files, build caches, and tokens in the job teardown/post step if using persistent runners.
+* **Least-privilege permissions:** Always set explicit `permissions:` blocks in workflow YAML files (default to `contents: read`) and keep IAM/runner-group access scoped to only the repositories that need it.
+* **Pin third-party actions:** Reference external actions by a full commit SHA (or approved org actions) to reduce supply-chain risk inside the private network.
+
+### Example Workflow Configuration
+```yaml
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Required: use approved self-hosted runner labels instead of ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run build and tests
+        run: ./scripts/ci.sh
