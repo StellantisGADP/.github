@@ -1,10 +1,16 @@
-This is the StellantisGADP organization.
+# StellantisGADP
 
-You can join it by the following steps:
+Welcome to the **StellantisGADP** GitHub organization. Please review the onboarding steps below to get set up, and follow our Standard Operating Procedures (SOPs) for security, branching, and CI/CD.
 
-  1. You must authenticate via Stellantis email ID and password
-  2. Login via Stellantis SSO
-  3. [Enable two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication#configuring-two-factor-authentication-using-a-totp-mobile-app)
+## Getting Started / Joining the Organization
+
+To gain access to StellantisGADP repositories, complete the following steps:
+
+1. **Authenticate** using your Stellantis email ID and password.
+2. **Sign in via Stellantis SSO:** [StellantisGADP SSO Portal](https://github.com/orgs/StellantisGADP/sso)
+3. **Enable two-factor authentication (2FA)** on your GitHub account using a TOTP mobile app — see GitHub’s [2FA setup guide](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication#configuring-two-factor-authentication-using-a-totp-mobile-app).
+
+> **Note:** SSO authentication and 2FA are required before you can view or clone organization repositories.
 
 https://github.com/orgs/StellantisGADP/sso
 
